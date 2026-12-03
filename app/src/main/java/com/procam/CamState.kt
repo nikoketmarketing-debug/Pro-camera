@@ -61,7 +61,7 @@ class CamState {
     var lutName by mutableStateOf("Không")
     var lutOn by mutableStateOf(false)
     var lutStrength by mutableFloatStateOf(1f)
-    fun setLut(l: LutData?) { lut = l; lutVer++; lutOn = l != null; lutName = l?.name ?: "Không" }
+    fun applyLut(l: LutData?) { lut = l; lutVer++; lutOn = l != null; lutName = l?.name ?: "Không" }
 
     // --- film sim
     var grain by mutableFloatStateOf(0f)
@@ -71,7 +71,7 @@ class CamState {
     var vignette by mutableFloatStateOf(0f)
     var applyFilmFx by mutableStateOf(true)
     fun applyLook(l: Look) {
-        setLut(Luts.build(l))
+        applyLut(Luts.build(l))
         if (applyFilmFx) { grain = l.grain; halation = l.halation; vignette = l.vignette; bloom = l.bloom }
     }
 

@@ -92,7 +92,7 @@ fun ProCamUi(st: CamState, gl: GlRenderer, cc: CameraController) {
     val pickLut = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val l = Luts.loadCube(ctx.contentResolver, uri)
-            if (l != null) st.setLut(l) else st.message = "Không đọc được file .cube"
+            if (l != null) st.applyLut(l) else st.message = "Không đọc được file .cube"
         }
     }
     LaunchedEffect(st.message) { if (st.message.isNotEmpty()) { delay(3500); st.message = "" } }
@@ -227,7 +227,7 @@ fun ProCamUi(st: CamState, gl: GlRenderer, cc: CameraController) {
 @Composable
 fun LutPanel(st: CamState, onImport: () -> Unit, onExport: () -> Unit) {
     Row(Modifier.horizontalScroll(rememberScrollState())) {
-        Chip("Tắt LUT", !st.lutOn) { st.setLut(null) }
+        Chip("Tắt LUT", !st.lutOn) { st.applyLut(null) }
         Chip("Nạp .cube") { onImport() }
         Chip("Xuất tất cả .cube") { onExport() }
         Chip("Kèm grain/halation", st.applyFilmFx) { st.applyFilmFx = !st.applyFilmFx }
